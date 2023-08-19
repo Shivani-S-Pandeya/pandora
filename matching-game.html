@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Matching Game App</title>
+    <style>
+      img {
+        position: absolute;
+      }
+      p {
+        padding-bottom: 100px;
+      }
+      div {
+        position: absolute;
+        width: 500px;
+        height: 500px;
+      }
+
+      buttonDiv {
+        text-align: center;
+        margin-top: auto;
+      }
+
+      #rightSide {
+        left: 500px;
+        border-left: 1px solid;
+      }
+      #scoreStyle {
+        margin-left: 30px;
+        padding: 10px;
+
+        background-color: antiquewhite;
+      }
+
+      #restart {
+        padding: 10px;
+      }
+
+     
+    </style>
+  </head>
+  <body>
+    <h1>Matching Game</h1>
+    <p>Click on the extra smiling face on the left</p>
+    <button id="restart">Restart</button>
+    <span id="scoreStyle">
+      Score
+      <span id="score">0</span>
+    
+    <div id="leftSide"></div>
+    <div id="rightSide"></div>
+
+    <script>
+      window.addEventListener("load", generateFaces);
+      //Global Variables
+      let numberOfFaces = 5;
+
+      const theLeftSide = document.getElementById("leftSide");
+      const theRightSide = document.getElementById("rightSide");
+      let counter = 0;
+      const restartGameEl = document.getElementById("restart");
+      let score = document.getElementById("score");
+
+      //left side
+      function generateFaces() {
+        for (let i = 0; i < numberOfFaces; i++) {
+          const face = document.createElement("img");
+          face.src = "images/smile.png";
+          let randomTop = Math.floor(Math.random() * 400) + 1;
+          let randomLeft = Math.floor(Math.random() * 400) + 1;
+          face.style.top = randomTop + "px";
+          face.style.left = randomLeft + "px";
+          theLeftSide.appendChild(face);
+        }
+        //To test
+        // theLeftSide.lastChild.style.border = "1px solid red";
+        // theLeftSide.lastChild.style.backgroundColor = "aqua";
+
+        //Right side
+        const leftSideImages = theLeftSide.cloneNode(true); //will clone the node, its branches, etc.
+        leftSideImages.removeChild(leftSideImages.lastChild); //To have 1 less face on right side
+        theRightSide.appendChild(leftSideImages); // append LHSImages as child to right
+
+        //Task 4: game logic > clicking the extra face (which is the last child of LeftSide Div)
+        theLeftSide.lastChild.addEventListener("click", nextLevel);
+
+        document.body.addEventListener("click", gameOver);
+      }
+
+      //Task 4: next level
+      function nextLevel(e) {
+        e.stopPropagation(); //to stop event getting applied to other elements in webpage
+        numberOfFaces += 5;
+        counter++;
+        //removing the previous child nodes before new faces/next level is generated
+
+        while (theLeftSide.firstChild) {
+          theLeftSide.removeChild(theLeftSide.firstChild);
+        }
+        while (theRightSide.firstChild) {
+          theRightSide.removeChild(theRightSide.firstChild);
+        }
+
+        generateFaces();
+      }
+
+      //Task 4: Part 2: clicking anywhere other than extra smiley on the LHS
+      function gameOver() {
+        alert(`Game Over! 🛑 Your count of attempts is ${counter}`); //Bonus 1
+        score.textContent = counter;
+
+        document.body.removeEventListener("click", gameOver);
+        theLeftSide.lastChild.removeEventListener("click", nextLevel);
+      }
+
+      //EndGame clicked by the user - bonus Task 1
+      restartGameEl.addEventListener("click", function (e) {
+        e.stopPropagation();
+        score.textContent = 0;
+        counter = 0;
+        numberOfFaces = 0;
+        nextLevel(e);
+        counter--;
+      });
+    </script>
+  </body>
+</html>
