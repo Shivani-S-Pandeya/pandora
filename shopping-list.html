@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Shopping List App</title>
+    <style>
+      ul {
+        list-style-type: "\2610 ";
+        cursor: pointer;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>My Shopping List</h1>
+    <form id="myForm">
+      <label for="item">Add an item:</label>
+      <input id="item" type="text" name="item" />
+      <button onclick="getItem()">Add</button>
+    </form>
+    <ul id="shoppingList">
+      <!-- list items will go into this ul via DOM manipulation -->
+    </ul>
+    <script>
+      // add your JavaScript code here
+      const myList = [];
+      const shoppingList = document.getElementById("shoppingList");
+      function getItem() {
+        event.preventDefault();
+        const item = document.getElementById("item").value;
+        if (!myList.includes(item) && item !== "") {
+          myList.push(item); //1st push the item to array
+          myList.sort(); //sort them  before clearing the list/remove list
+          removeList(); // clear the list
+          makeList(); // dump all sorted array elements to the list
+
+          console.log(myList.sort());
+        } else if (item === "") {
+          alert(`item is blank and cannot be inserted in the list ! 🚫`);
+        } else {
+          alert(`${item} is already present in the list! 🚫`);
+        }
+
+        document.getElementById("myForm").reset();
+      }
+
+      function makeList() {
+        //myList2 = ["oil", "jerry", "jack"];
+        //let listItem; //this is the answer to images retrieving twice in portfolio project
+        for (const shoppingItem of myList) {
+          listItem = document.createElement("li");
+          listItem.textContent = shoppingItem;
+          shoppingList.appendChild(listItem);
+        }
+      }
+
+      function removeList() {
+        while (shoppingList.firstChild) {
+          shoppingList.removeChild(shoppingList.firstChild);
+        }
+      }
+    </script>
+  </body>
+</html>
