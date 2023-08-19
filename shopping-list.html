@@ -50,6 +50,7 @@
         for (const shoppingItem of myList) {
           listItem = document.createElement("li");
           listItem.textContent = shoppingItem;
+          listItem.addEventListener("click", removeItem);
           shoppingList.appendChild(listItem);
         }
       }
@@ -58,6 +59,14 @@
         while (shoppingList.firstChild) {
           shoppingList.removeChild(shoppingList.firstChild);
         }
+      }
+
+      function removeItem(event) {
+        const item = event.currentTarget.textContent;
+        const itemIndex = myList.indexOf(item);
+        myList.splice(itemIndex, 1); //the item that needs to be removed, and len (which is 1 here)
+        removeList();
+        makeList();
       }
     </script>
   </body>
