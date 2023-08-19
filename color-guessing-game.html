@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Color Guessing Game</title>
+  </head>
+  <body>
+    <h1 style="text-align: center; font-family: cursive; margin-top: 15rem">
+      Color Guessing Game
+    </h1>
+    <div style="text-align: center; margin-top: auto">
+      <button
+        type="button"
+        style="background: #3630a3; color: white"
+        onclick="runGame()"
+      >
+        Start Game
+      </button>
+    </div>
+    <script>
+      const COLORS_ARRAY = [
+        "blue",
+        "gold",
+        "cyan",
+        "gray",
+        "green",
+        "magenta",
+        "orange",
+        "red",
+        "white",
+        "yellow",
+      ];
+
+      function runGame() {
+        let guess = "";
+        let correct = false;
+        let numTries = 0;
+        const targetIndex = Math.floor(
+          Math.random() * (COLORS_ARRAY.length - 1)
+        );
+        const target = COLORS_ARRAY[targetIndex].toLowerCase(); //random value stored in Target from the array in lower case
+        console.log(target); //log computer selected random number
+        do {
+          const guess = prompt(
+            `I am thinking of one of these colors:\n\n${COLORS_ARRAY.sort().join(
+              ", "
+            )} \n\nWhat color am I thinking of?\n`
+          );
+          if (guess === null) {
+            alert(`The game has been aborted 🛑`); //When cancel is clicked
+            return;
+          } else if (guess === "" || !isNaN(guess)) {
+            //when blank/OK is clicked without any value OR entry is a number
+            alert(`Enter a valid guess! 🚫 \n\nGame aborted.`);
+            return;
+          }
+
+          numTries++;
+          correct = checkGuess(guess, target, numTries);
+        } while (!correct);
+        alert(
+          `Congratulations! You have guessed the color! 🎉 \n\nIt took you ${numTries} guesses to finish the game! \n\nHit OK to see the color in the background`
+        );
+      }
+
+      function checkGuess(guess, target, numTries) {
+        let correct = false;
+
+        if (COLORS_ARRAY.indexOf(guess.toLowerCase()) === -1) {
+          alert(
+            `Sorry, I dont recognize your color. ☹️ \n\nPlease try again. \n\nrunning count of attempts: ${numTries}`
+          );
+        } else if (guess.toLowerCase() > target) {
+          alert(
+            `Sorry, your guess is incorrect. \n\nHint: Your color is alphabetically higher than mine. \n\nPlease try again. \n\nrunning count of attempts: ${numTries}`
+          );
+        } else if (guess.toLowerCase() < target) {
+          alert(
+            `Sorry, your guess is incorrect. \n\nHint: Your color is alphabetically lower than mine. \n\nPlease try again. \n\nrunning count of attempts: ${numTries}`
+          );
+        } else {
+          correct = true;
+          document.body.style.background = guess;
+        }
+        return correct;
+      }
+    </script>
+  </body>
+</html>
