@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>MicroTweet Test</title>
+  </head>
+  <body>
+    <input type="text" />
+
+    <script>
+      const inputEl = document.querySelector("input");
+      // Add your event listener here
+      inputEl.addEventListener("keyup", fixLength);
+      fixLength();
+
+      function fixLength() {
+        // Your code here
+
+        // if (inputEl.value.length > 12) {
+        //   inputEl.value = inputEl.value.slice(0, 12);
+        // }
+
+        let elValue = inputEl.value;
+        if (elValue.length > 12) {
+          inputEl.value = elValue.slice(0, 12);
+        }
+      }
+    </script>
+  </body>
+</html>
