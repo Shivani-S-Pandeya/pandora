@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>InspireDesign Color</title>
+    <style>
+      /* ul {
+        list-style-type: "\2610 ";
+        cursor: pointer;
+        add some style as needed
+      } */
+      #container {
+        border: 1px solid black;
+        background-color: white;
+        width: 500px;
+        height: 300px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>InspireDesign Color Inspiration Tool</h1>
+    <p>
+      Welcome to the Color Inspiration Tool! Designers can use this tool to
+      generate fresh and unique color schemes for their projects. Simply click
+      the button below to generate a new color Inspiration
+    </p>
+    <button id="colorBtn">Change Color</button>
+    <button id="resetBtn">Reset Color</button>
+    <div id="container">Color Code: <span id="colorCode">#FFFFFF</span></div>
+    <script>
+      // JavaScript code here
+      let getBg = document.getElementById("container");
+      let getHexCode = document.getElementById("colorCode");
+      function getRandomColors() {
+        const letters = "0123456789ABCDEF";
+        let color = "#";
+        for (let i = 0; i < 6; i++) {
+          color += letters[Math.floor(Math.random() * 16)];
+        }
+        return color;
+      }
+
+      const el = document.getElementById("colorBtn");
+      el.addEventListener("click", function () {
+        let newColor = getRandomColors();
+
+        getBg.style.backgroundColor = newColor;
+        getHexCode.textContent = newColor;
+      });
+
+      document
+        .getElementById("resetBtn")
+        .addEventListener("click", function () {
+          getBg.style.backgroundColor = "#ffffff";
+          getHexCode.textContent = "#FFFFFF";
+        });
+
+      el.addEventListener("mouseover", function () {
+        this.style.backgroundColor = "#90EE90";
+      });
+
+      el.addEventListener("mouseout", function () {
+        this.style.backgroundColor = "lightblue";
+      });
+    </script>
+  </body>
+</html>
