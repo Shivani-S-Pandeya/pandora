@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Timer Demo 2</title>
+    <style>
+      img {
+        position: absolute;
+        left: 0;
+        top: 50px;
+      }
+    </style>
+  </head>
+  <body onload="moveMuffin()">
+    <img src="muffin.png" alt="a chocolate muffin" />
+    <button type="button" onclick="clearTimeout(muffinTimer)">
+      Stop Timer
+    </button>
+    <script>
+      let xPosition = 0;
+      let theMuffin = document.querySelector("img");
+      let muffinTimer = 0;
+      function moveMuffin() {
+        xPosition += 1;
+        theMuffin.style.left = xPosition + "px";
+        muffinTimer = setTimeout(moveMuffin, 50);
+      }
+    </script>
+  </body>
+</html>
